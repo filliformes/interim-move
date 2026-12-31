@@ -1,0 +1,109 @@
+{
+  "title": "Interim",
+  "children": [
+    {
+      "title": "About",
+      "lines": [
+        "Circuit model of a",
+        "reverb made of three",
+        "analog bucket",
+        "brigade delay lines",
+        "feeding each other.",
+        "",
+        "Audio FX."
+      ]
+    },
+    {
+      "title": "Page: Interim",
+      "lines": [
+        "Size: length of the",
+        "  lines, 12-160 ms",
+        "Ratio: centre =",
+        "  three equal lines.",
+        "  Right = lines 2",
+        "  and 3 longer.",
+        "  Left = shorter",
+        "Decay: the tail",
+        "  builds up from",
+        "  about 75 %. Above,",
+        "  it sings and stays",
+        "  bounded",
+        "Tone: tilt at",
+        "  500 Hz inside the",
+        "  loop, so it also",
+        "  changes the decay",
+        "Mix: dry/wet",
+        "Flip: swaps short",
+        "  and long delays",
+        "Drive: how hard the",
+        "  lines are hit",
+        "Volume: dry and wet,",
+        "  -24 to +12 dB"
+      ]
+    },
+    {
+      "title": "Page: Play",
+      "lines": [
+        "Mod Depth: None,",
+        "  Slight, More",
+        "Mod Type: Random,",
+        "  Both, Cyclical.",
+        "  It also rotates",
+        "  the lines: heard",
+        "  as a pluck",
+        "Hi Cut: 8, 4 or",
+        "  2 kHz, outside",
+        "  the loop",
+        "Channels:",
+        " Mono = one unit fed",
+        "  by L+R, the dry",
+        "  stays stereo",
+        " Stereo = two units",
+        "Bypass: Yes = only",
+        "  the dry sound",
+        "Trails: On = the",
+        "  tail rings out",
+        "  in bypass (sings",
+        "  on if Decay is up)",
+        "Limiter: how loud",
+        "  the reverb may",
+        "  get when it sings.",
+        "  Playing stays the",
+        "  same. 0 = off",
+        "Randomize: turn K8,",
+        "  or touch it and",
+        "  click the wheel.",
+        "  A new reverb each",
+        "  time, never one",
+        "  that sings. Keeps",
+        "  Volume, Channels,",
+        "  Bypass, Trails,",
+        "  Limiter and Trims"
+      ]
+    },
+    {
+      "title": "Page: Trims",
+      "lines": [
+        "Matrix:",
+        " Householder = each",
+        "  line also hears a",
+        "  little of itself",
+        " Others = only the",
+        "  two others",
+        "Noise: 1 = like the",
+        "  circuit, 0 = none",
+        "Filter: low-pass",
+        "  after each delay",
+        "  line",
+        "Mod Trim: scales the",
+        "  modulation, 1 =",
+        "  normal",
+        "BBD Bias: 0 = a well",
+        "  trimmed chip. Up =",
+        "  dirtier. Near full",
+        "  the tail is",
+        "  shorter"
+      ]
+    }
+  ]
+}

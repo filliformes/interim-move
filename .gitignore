@@ -1,0 +1,7 @@
+dist/
+build/
+*.o
+*.so
+__pycache__/
+*.pdf
+reference/
