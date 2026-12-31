@@ -24,6 +24,6 @@ Read off photos of two stacked boards: traces cannot be followed, so the job of 
 | ferrites, 78L05, large electrolytics, footswitch relay board, LED | supply and switching | **none** on the sound; the rail is `RAIL` [unsure]; bypass fades in 5 ms |
 | clock leak | 12.8 kHz at the longest delay | **none** modelled: the balance of the two outputs is not known [unsure] |
 
-Added, not in the pedal: Limiter (on the reverb, after the loop, 12:1 above -8.5 dB as an ear hears it (0.2.0: -11); 0 = off gives the pedal's own level, 16 to 25 dB louder than playing when it sings), Channels = Stereo (two units, the default since 0.3.0), Trails, Drive, the output's bend above 0.9 of full scale.
+Added, not in the pedal: a gain that makes up for what the linear Mix pot takes away (`in_mix_gain`, since 0.4.0: a whole mix lost 4 to 6 dB), Limiter (on the reverb, after the loop, 12:1 above -8.5 dB as an ear hears it (0.2.0: -11); 0 = off gives the pedal's own level, 16 to 25 dB louder than playing when it sings), Channels = Stereo (two units, the default since 0.3.0), Trails, Drive, the output's bend above 0.9 of full scale.
 
 Defaults that are not the pedal's, chosen by ear on 2026-12-30: BBD Bias 0.5 (a badly trimmed chip; the circuit as designed is 0), Noise 0.5 (the circuit is 1). `tests/probe.c` sets both itself, to test the circuit as designed.

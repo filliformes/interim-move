@@ -48,6 +48,7 @@ float in_get(const interim_t *e, int id);
 void  in_render(interim_t *e, const float *in_l, const float *in_r, float *out_l, float *out_r, int n); /* +-1 = full scale; may be in place */
 float in_delay_ms(const interim_t *e, int line);         /* nominal delay of line 0..2, before modulation */
 float in_clock_hz(const interim_t *e, int line);         /* BBD clock now, for tests */
+float in_mix_gain(const interim_t *e);                   /* makes up for what Mix takes away, dry and reverb alike */
 float in_limit_gain(const interim_t *e);                 /* 1 = the limiter rests */
 float in_decay_db(const interim_t *e);                   /* loop gain set by the Decay knob */
 #ifdef __cplusplus

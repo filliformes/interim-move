@@ -34,6 +34,7 @@ Good to know:
 
 - The tail builds up from about 75 % of Decay, and earlier with Tone near its ends.
 - Interim starts a little rougher than a freshly calibrated unit: BBD Bias at 50 %, Noise at half. For the circuit as designed, set BBD Bias to 0 and Noise to 1.
+- Mix changes the balance, not the level: what comes out is about as loud as what goes in, also on Master FX.
 - Limiter at 0 is off: feedback is then as loud as the circuit makes it, which is very loud.
 - Randomize keeps Volume, Channels, Bypass, Trails, Limiter and the Trims page. There is no undo: save what you like first.
 

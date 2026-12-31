@@ -287,7 +287,7 @@ void in_render(interim_t *e, const float *il, const float *ir, float *ol, float 
     const float *p = e->p;
     const float ks = e->k_sm;
     const int byp = p[IN_BYPASS] > 0.5f, trails = p[IN_TRAILS] > 0.5f, stereo = p[IN_CHANNELS] > 0.5f, others = p[IN_MATRIX] > 0.5f;
-    const float vol = powf(10.0f, p[IN_VOLUME] * 0.05f), m = p[IN_MIX];
+    const float vol = powf(10.0f, p[IN_VOLUME] * 0.05f) * in_mix_gain(e), m = p[IN_MIX];
     const float t_dry = byp ? 1.0f : (1.0f - m) * vol, t_wet = byp && !trails ? 0.0f : m * vol, t_in = byp ? 0.0f : 1.0f;
     const float t_fb = powf(10.0f, in_decay_db(e) * 0.05f), t_drv = powf(10.0f, p[IN_DRIVE] * 0.05f);
     /* Householder: (S+T)/3 - d. "Others": each line hears only the two others, halved so that Decay keeps its range */
@@ -393,5 +393,11 @@ float in_delay_ms(const interim_t *e, int k) {
     return ms[k];
 }
 float in_clock_hz(const interim_t *e, int k) { return k < 0 || k >= LINES ? 0.0f : e->u[0].l[k].clk_hz; }
+/* The Mix pot is linear: half way the dry has lost 6 dB, and the reverb is about 4.4 dB under what goes in, so a full mix came out 4 to 6 dB
+ * quieter. One gain for both keeps their balance and the level: 1 at Mix 0, and the dry never above 1. */
+float in_mix_gain(const interim_t *e) {
+    const float W = 0.6f, m = e->p[IN_MIX];
+    return 1.0f / sqrtf((1.0f - m) * (1.0f - m) + W * W * m * m);
+}
 float in_limit_gain(const interim_t *e) { return e->lim; }
 float in_decay_db(const interim_t *e) { return DEC_SPAN * (e->p[IN_DECAY] - DEC_UNITY); }

@@ -38,14 +38,14 @@ int main(int argc, char **argv) {
         for (int i = 0; i < NK; i++) CHECK(in_get(s->e, KEEP[i]) == KV[i], "%s moved", IN_INFO[KEEP[i]].key);
         for (int i = 0; i < IN_COUNT; i++) { float x = in_get(s->e, i), q = (x - IN_INFO[i].min) / IN_INFO[i].step; if (x < lo[i]) lo[i] = x; if (x > hi[i]) hi[i] = x; CHECK(fabsf(q - roundf(q)) < .02f, "%s = %g is off its steps", IN_INFO[i].key, x); }
         in_reset(s->e);
-        int16_t io[256]; double e1 = 0, e2 = 0, dry = 0, wet = 0, gd = (1 - in_get(s->e, IN_MIX)) * pow(10, -3 / 20.); int pk = 0;
+        int16_t io[256]; double e1 = 0, e2 = 0, dry = 0, wet = 0, gd = (1 - in_get(s->e, IN_MIX)) * pow(10, -3 / 20.) * in_mix_gain(s->e); int pk = 0;
         for (int b = 0; b < 11 * 344; b++) {
             float in[128];
             for (int i = 0; i < 128; i++) { double t = (b * 128 + i) / 44100., g = t < 1 ? .1 * exp(-3 * fmod(t, .25)) : 0, x = g * (sin(1382.3 * t) + sin(2073.5 * t) + sin(2763. * t)); io[2 * i] = io[2 * i + 1] = (int16_t)(32767 * x); in[i] = io[2 * i] / 32768.f; dry += x * x; }
             a->process_block(s, io, 128);
             for (int i = 0; i < 256; i++) { double y = io[i] / 32768.; if (abs(io[i]) > pk) pk = abs(io[i]); if (b >= 20 && b < 3 * 344) { double q = y - gd * in[i / 2]; wet += q * q / 2; } if (b >= 3 * 344 && b < 5 * 344) e1 += y * y; if (b >= 9 * 344) e2 += y * y; }
         }
-        double r = db(sqrt(wet / dry)), decay = db(sqrt(e2 + 1e-9)) - db(sqrt(e1 + 1e-9));
+        double r = db(sqrt(wet / dry) / in_mix_gain(s->e)), decay = db(sqrt(e2 + 1e-9)) - db(sqrt(e1 + 1e-9));
         if (r < quiet) quiet = r;
         if (r > loud) loud = r;
         if (e1 / (2 * 344 * 256) > 1e-8) { if (decay > worst) worst = decay; slow += decay > -20; }

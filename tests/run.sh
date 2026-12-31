@@ -15,6 +15,7 @@ job adapter "gcc -g -O1 -Wall -Wextra -fsanitize=address,undefined -fno-sanitize
 job adapter_fast "gcc -O3 -ffast-math -Wall -Wextra tests/adapter.c $SRC -o /tmp/a; /tmp/a" &
 [ -f tests/probe.c ] && CPUS=4 job probe "gcc -O2 tests/probe.c $SRC -o /tmp/p; seq 0 \$((\$(/tmp/p count) - 1)) | xargs -P 4 -I{} sh -c '/tmp/p {} > /tmp/o{} 2>&1 || touch /tmp/bad'; for i in \$(seq 0 \$((\$(/tmp/p count) - 1))); do cat /tmp/o\$i; done; [ ! -e /tmp/bad ]" &
 CPUS=4 job random "gcc -O2 tests/random.c $SRC -o /tmp/r; seq 1 8 | xargs -P 4 -I{} sh -c '/tmp/r {} > /tmp/o{} 2>&1 || touch /tmp/bad'; cat /tmp/o?; [ ! -e /tmp/bad ]" &
+job level "gcc -O2 tests/level.c $SRC -o /tmp/l; /tmp/l" &
 [ -f tests/fuzz.c ] && job fuzz_asan "gcc -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all tests/fuzz.c $SRC -o /tmp/g; /tmp/g 3 30000" &
 [ -f tests/fuzz.c ] && job fuzz "gcc -O2 -ffast-math tests/fuzz.c $SRC -o /tmp/f; /tmp/f" &
 wait

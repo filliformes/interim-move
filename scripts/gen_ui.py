@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 MIN_HOST = "1.12.0"   # same value in the Schwung catalog
 DESCRIPTION = "Bucket-brigade reverb: a circuit model of three analog delay lines feeding each other"
 

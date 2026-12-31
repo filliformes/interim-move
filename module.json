@@ -2,7 +2,7 @@
   "id": "interim",
   "name": "Interim",
   "abbrev": "INTRIM",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Bucket-brigade reverb: a circuit model of three analog delay lines feeding each other",
   "author": "Filliformes",
   "license": "MIT",
